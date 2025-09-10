@@ -1,0 +1,51 @@
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Image Quality Improvements - Focus on Clarity */
+.profile-image-container img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: transform;
+  filter: contrast(1.1) brightness(1.05);
+  object-position: center top !important;
+  object-fit: cover;
+}
+
+/* Ensure high quality image display */
+.profile-image-container {
+  image-rendering: high-quality;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Smooth image scaling - Only from top */
+.profile-image-container img {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  transform-origin: center top;
+}
+
+/* Enhanced shadow for depth */
+.profile-image-container {
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 10px 20px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Fix image positioning to show full face */
+.profile-image-container img {
+  object-position: center 20% !important;
+  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+}
